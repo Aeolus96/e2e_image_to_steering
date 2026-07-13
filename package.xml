@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypesets="g"?>
+<package format="3">
+  <name>e2e_image_to_steering</name>
+  <version>0.1.0</version>
+  <description> End-to-End Image to Steering package for ROS2 Jazzy. Uses a pre-trained Keras3
+    (PyTorch backend) neural network to predict steering angles directly from camera images.
+    Includes a data collection node for gathering training data (images + steering labels). Designed
+    for educational use in learning ROS2, computer vision, and deep learning approaches to lane
+    keeping. </description>
+  <maintainer email="dbutani@ltu.edu">Devson Butani</maintainer>
+  <license>Apache License 2.0</license>
+
+  <buildtool_depend>ament_python</buildtool_depend>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>cv_bridge</exec_depend>
+  <exec_depend>python3-opencv</exec_depend>
+  <exec_depend>python3-keras</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
