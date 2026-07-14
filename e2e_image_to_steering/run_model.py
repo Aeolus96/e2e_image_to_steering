@@ -25,7 +25,7 @@ import numpy as np
 import rclpy
 from cv_bridge import CvBridge, CvBridgeError
 from geometry_msgs.msg import Twist
-from rcl_interfaces.msg import ParameterDescriptor, SetParametersResult
+from rcl_interfaces.msg import ParameterDescriptor, SetParametersResult, FloatingPointRange
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 
@@ -127,7 +127,8 @@ class E2ESteeringNode(Node):
             "linear_speed",
             2.0,
             ParameterDescriptor(
-                description="Forward linear speed [m/s]", floating_point_range=[{"from": 0.0, "to": 5.0}]
+                description="Forward linear speed [m/s]",
+                floating_point_range=[FloatingPointRange(from_value=0.0, to_value=5.0)],
             ),
         )
         self.declare_parameter(
@@ -135,7 +136,7 @@ class E2ESteeringNode(Node):
             1.0,
             ParameterDescriptor(
                 description="Multiplier applied to predicted steering angle",
-                floating_point_range=[{"from": 0.0, "to": 2.0}],
+                floating_point_range=[FloatingPointRange(from_value=0.0, to_value=2.0)],
             ),
         )
 

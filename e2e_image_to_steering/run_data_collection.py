@@ -26,7 +26,7 @@ import rclpy
 from cv_bridge import CvBridge, CvBridgeError
 from geometry_msgs.msg import Twist
 from nav_msgs.msg import Odometry
-from rcl_interfaces.msg import ParameterDescriptor
+from rcl_interfaces.msg import FloatingPointRange, ParameterDescriptor
 from rclpy.node import Node
 from sensor_msgs.msg import Image
 from std_msgs.msg import Float32
@@ -83,7 +83,8 @@ class DataCollectionNode(Node):
             "time_limit_minutes",
             60.0,
             ParameterDescriptor(
-                description="Maximum collection duration in minutes", floating_point_range=[{"from": 1.0, "to": 1440.0}]
+                description="Maximum collection duration in minutes",
+                floating_point_range=[FloatingPointRange(from_value=1.0, to_value=1440.0)],
             ),
         )
 
