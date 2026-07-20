@@ -27,7 +27,6 @@ setup(
     entry_points={
         "console_scripts": [
             "e2e_steering = e2e_image_to_steering.run_model:main",
-            "data_collection = e2e_image_to_steering.run_data_collection:main",
         ],
     },
 )
